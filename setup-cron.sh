@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Install a crontab entry to run the GLaDOS daily check-in.
-# Default schedule: 10 16 * * * (UTC) = 00:10 CST
+# Default schedule: 10 0 * * * (local time) = 00:10 CST on this machine
 
 set -euo pipefail
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CRON_EXPR="10 16 * * *"
+CRON_EXPR="10 0 * * *"
 JOB_COMMENT="glados-checkin"
 
 while [[ $# -gt 0 ]]; do
@@ -17,7 +17,7 @@ while [[ $# -gt 0 ]]; do
       ;;
     -h|--help)
       echo "Usage: $0 [--cron <expr>]"
-      echo "  --cron   Cron expression (default: '10 16 * * *' = 00:10 CST)"
+      echo "  --cron   Cron expression in the machine's local timezone (default: '10 0 * * *' = 00:10 CST)"
       exit 0
       ;;
     *)
@@ -39,7 +39,7 @@ fi
 ( crontab -l 2>/dev/null; echo "$CRON_CMD" ) | crontab -
 
 echo "Cron job installed:"
-echo "  Schedule: $CRON_EXPR (= 00:10 CST)"
+echo "  Schedule: $CRON_EXPR (interpreted in the machine's local timezone)"
 echo "  Command:  $SKILL_DIR/run-daily.sh"
 echo "  Logs:     $SKILL_DIR/logs/cron.log"
 echo ""

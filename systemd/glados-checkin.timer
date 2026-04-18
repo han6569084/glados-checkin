@@ -1,0 +1,10 @@
+[Unit]
+Description=Run GLaDOS daily check-in
+
+[Timer]
+OnCalendar=__ON_CALENDAR__
+Persistent=true
+Unit=glados-checkin.service
+
+[Install]
+WantedBy=timers.target

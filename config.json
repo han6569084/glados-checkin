@@ -1,4 +1,5 @@
 {
   "checkin_url": "https://glados.space/console/checkin",
-  "timeout_ms": 30000
+  "timeout_ms": 30000,
+  "feishu_webhook_url": "https://www.feishu.cn/flow/api/trigger-webhook/13ee8ab31ef6f1c22d062aa69424cfed"
 }
